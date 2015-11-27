@@ -8,25 +8,28 @@ In order to install Maid Fiddler, the following libraries/programs are needed:
 * Mono.Cecil (comes with ReiPatcher and Sybaris)
 * Cecil.Inject 1.0+ ([**HongFire**](http://www.hongfire.com/forum/showthread.php/444581-Cecil-Inject-An-extension-to-Mono-Cecil-1-0-1), [**GitHub**](https://github.com/denikson/Mono.Cecil.Inject))
 
-## Get Maid Fiddler
+## Getting Maid Fiddler
 You can either clone this repository and build the assemblies from source or download the latest build from [HongFire](http://www.hongfire.com/forum/showthread.php/445102-Maid-Fiddler-A-real-time-game-manipulator).
 
 **Note:** The build available on HongFire might not be up-to-date. Either wait for the new builds to come out or build the tool yourself.
 
 ## Installation (ReiPatcher)
-The file structure of Maid Fiddler for ReiPatcher is the following (folders are written in italics):
-* *Patches*
- - CM3D2.MaidFiddler.Patch.dll
-* *Managed*
- - CM3D2.MaidFiddler.Hook.dll
-* *UnityInjector*
- - CM3D2.MaidFiddler.Plugin.dll
-   + *Config*
-      - MaidFiddler.ini
-      - *MaidFiddler*
-        - labels.txt
-        - *Images*
-          - no_thumbnail.png
+The file structure of Maid Fiddler for ReiPatcher is the following (folders are prefixed with `+`, contents of a folder with `|--`):
+
+    +Patches
+    |-- CM3D2.MaidFiddler.Patch.dll
+    
+    +Managed
+    |-- CM3D2.MaidFiddler.Hook.dll
+    
+    +UnityInjector
+    |-- CM3D2.MaidFiddler.Patch.dll
+    |-- +Config
+        |-- MaidFiddler.ini
+        |-- +MaidFiddler
+            |-- labels.txt
+            |-- +Images
+                |-- no_thumbnail.png
 
 **Note:** If you are building from source, you can find `labels.txt` and `no_thumbnail.png` from the [Resources](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources) folder. There might be multiple UI Translations available -- simply pick the one of your choice and rename it to `labels.txt`.
 
@@ -38,19 +41,22 @@ The installation process is as follows (assuming the previous file structure)
 3. Copy the contents of "UnityInjector" folder into `<CM3D2 Install Directory>\UnityInjector`
 
 ## Installation (Sybaris)
-The file structure of Maid Fiddler for Sybaris is the following (folders are written in italics):
-* *Loader*
- - CM3D2.MaidFiddler.Sybaris.Patcher.dll
-* *Managed*
- - CM3D2.MaidFiddler.Hook.dll
-* *UnityInjector*
- - CM3D2.MaidFiddler.Plugin.dll
-   + *Config*
-      - MaidFiddler.ini
-      - *MaidFiddler*
-        - labels.txt
-        - *Images*
-          - no_thumbnail.png
+The file structure of Maid Fiddler for Sybaris is the following (folders are prefixed with `+`, contents of a folder with `|--`):
+
+    +Loader
+    |-- CM3D2.MaidFiddler.Sybaris.Patcher.dll
+    
+    +Managed
+    |-- CM3D2.MaidFiddler.Hook.dll
+    
+    +UnityInjector
+    |-- CM3D2.MaidFiddler.Patch.dll
+    |-- +Config
+        |-- MaidFiddler.ini
+        |-- +MaidFiddler
+            |-- labels.txt
+            |-- +Images
+                |-- no_thumbnail.png
 
 **Note:** If you are building from source, you can find `labels.txt` and `no_thumbnail.png` from the [Resources](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources) folder. There might be multiple UI Translations available -- simply pick the one of your choice and rename it to `labels.txt`.
 
@@ -59,3 +65,15 @@ The installation process is as follows (assuming the mentioned file structure)
 1. Copy the contents of "Managed" folder into `<CM3D2 Install Directory>\Sybaris\Plugins\Managed`
 2. Copy the contents of "UnityInjector" folder into `<CM3D2 Install Directory>\Sybaris\Plugins\UnityInjector`
 3. Copy the contents of "Loader" folder into `<CM3D2 Install Directory>\Sybaris\Loader`
+
+## Basic usage
+Assuming the tool has been installed, you can use it in the following manner:
+
+1. Run the game
+2. Press `Keypad Enter+Keypad 0`
+3. ???
+4. Go crazy
+
+Closing Maid Fiddler does not terminate it; the tool will stay in background until the activation key(s) has/have been pressed again.
+
+Maid Fiddler closes completely when the game is shutting down.
