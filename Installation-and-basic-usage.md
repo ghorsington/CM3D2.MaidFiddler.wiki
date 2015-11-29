@@ -1,6 +1,6 @@
 ## Requirements
 In order to install Maid Fiddler, the following libraries/programs are needed:
-* CM3D2 (at least version 1.17)
+* CM3D2
 * One of the following patchers
  - ReiPatcher 0.9.0.8+ ([**HongFire**](http://www.hongfire.com/forum/showthread.php/444566-ReiPatcher-General-Purpose-Net-Assembly-Patcher), [**GitHub**](https://usagirei.github.io/#!/downloads/reipatcher/main))
  - Sybaris 15117+ ([**Seesaawiki**](http://seesaawiki.jp/cm3d2/d/%b2%fe%c2%a4#sybaris))
