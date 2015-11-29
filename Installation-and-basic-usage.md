@@ -6,7 +6,7 @@ In order to install Maid Fiddler, the following libraries/programs are needed:
  - Sybaris 15117+ ([**Seesaawiki**](http://seesaawiki.jp/cm3d2/d/%b2%fe%c2%a4#sybaris))
 * UnityInjector 1.0.4.0+ ([**HongFire**](http://www.hongfire.com/forum/showthread.php/444567-UnityInjector-Plugin-Powered-Unity-Code-Injector), [**GitHub**](https://usagirei.github.io/#!/downloads/unityinjector/main))
 * Mono.Cecil (comes with ReiPatcher and Sybaris)
-* Cecil.Inject 1.0+ ([**HongFire**](http://www.hongfire.com/forum/showthread.php/444581-Cecil-Inject-An-extension-to-Mono-Cecil-1-0-1), [**GitHub**](https://github.com/denikson/Mono.Cecil.Inject))
+* Cecil.Inject 1.1+ ([**HongFire**](http://www.hongfire.com/forum/showthread.php/444581-Cecil-Inject-An-extension-to-Mono-Cecil-1-0-1), [**GitHub**](https://github.com/denikson/Mono.Cecil.Inject))
 
 ## Getting Maid Fiddler
 You can either clone this repository and build the assemblies from source or download the latest build from [HongFire](http://www.hongfire.com/forum/showthread.php/445102-Maid-Fiddler-A-real-time-game-manipulator).
