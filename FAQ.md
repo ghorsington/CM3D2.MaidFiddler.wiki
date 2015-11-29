@@ -18,7 +18,7 @@ In it, you can set the key or key combination to trigger the GUI. Specify either
 | `GUID`   | Sorts the maids by their internal ID (unique to every maid). This is the default ordering style |
 | `CreationTime` | Sorts the maids by their creation time. This is the default used in CM3D2 |
 | `FirstName_LastName` | Sorts first by first name and then by last name |
-| `FirstName_LastName` | Sorts first by last name and then by first name |
+| `LastName_FirstName` | Sorts first by last name and then by first name |
 
 As for `OrderDirection`, the value can be either `Ascending` or `Descending` (self-explanatory).
 
