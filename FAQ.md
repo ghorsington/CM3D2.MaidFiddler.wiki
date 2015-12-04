@@ -21,7 +21,7 @@ In it, you can set the key or key combination to trigger the GUI. Specify either
 | `LastName_FirstName` | Sorts first by last name and then by first name |
 | `EmployedDay` | Sorts by the day the maid was employed |
 
-**In Beta 0.7** you can also specify multiple order styles! Simply separate the style names with `|`. For instance, using `EmployedDay|FirstName_LastName` will first sort by the day employed and then by the first name (if there are multiple maids who were employed on the same day). `GUID` will always be used as a "last resort" if any other sorting methods fail to specify the order.
+*In Beta 0.7* you can also specify multiple order styles! Simply separate the style names with `|`. For instance, using `EmployedDay|FirstName_LastName` will first sort by the day employed and then by the first name (if there are multiple maids who were employed on the same day). `GUID` will always be used as a "last resort" if any other sorting methods fail to specify the order.
 
 As for `OrderDirection`, the value can be either `Ascending` or `Descending` (self-explanatory).
 
