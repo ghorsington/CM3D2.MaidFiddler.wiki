@@ -10,11 +10,19 @@ This page is intended for those who want to contribute to Maid Fiddler in the fo
     1. [Required assemblies](#requirements)
     2. [Assembly references](#assembly-references)
     3. [Building phases](#building-phases)
-2. [CM3D2.MaidFiddler.Hook overview](#cm3d2maidfiddlerhook-overview)
+2. [`CM3D2.MaidFiddler.Hook` overview](#cm3d2maidfiddlerhook-overview)
     1. [Purpose](#purpose)
     2. [General hook structure](#general-hook-structure)
     3. [`MaidChangeType` and `PlayerChangeType` to automate patching](#maidchangetype-and-playerchangetype-to-automate-patching)
     4. [The Maid Fiddler Attribute](#the-maid-fiddler-attribute)
+    5. [General hook guidelines](#general-hook-guidelines)
+3. [Patcher overview (`CM3D2.MaidFiddler.Patch` and `CM3D2.MaidFiddler.Sybaris.Patcher`)](#patcher-overview-cm3d2maidfiddlerpatch-and-cm3d2maidfiddlersybarispatcher)
+    1. [Purpose](#purpose-1)
+    2. [Static and dynamic patching](#static-and-dynamic-patching)
+    3. [Mono.Cecil and Cecil.Inject](#monocecil-and-cecilinject)
+    4. [`CM3D2.MaidFiddler.Patch`](#cm3d2maidfiddlerpatch)
+    5. [`CM3D2.MaidFiddler.Sybaris.Patcher`](#cm3d2maidfiddlersybarispatcher)
+    5. [General patcher guidelines](#general-patcher-guidelines)
 
 ## Building
 The solution files are included in the repository, but before compiling you must download and add a reference to some assemblies.
@@ -152,3 +160,97 @@ From the perspective of the hook DLL, there are two reasons why the attribute cl
 2. CM3D2.MaidFiddler.Hook is always used by both the patcher and the plug-in, which ensures that the attribute class is always accessible and thus the attribute can be retrieved.
 
 As mentioned, more information on the attribute is found in the overview of CM3D2.MaidFiddler.Patcher.
+
+### General hook guidelines
+To wrap up, here are some useful tips when working with the hooks:
+* **Minimize the number of hooks.** That way `CM3D2.MaidFiddler.Hook` will be compact and there will be a small chance of making a "broken" hook.
+* **Follow the .NET guidelines when creating events.** That is, wrap parameters into `EventArgs`, create an event of type `EventHandler<MyEventArgs>` and simply invoke the event in the hooks. That way the plugin will stay separated from the hooks.
+* **Keep groups consistent.** Check that after changing the groups the patcher is still functional.
+
+## Patcher overview (CM3D2.MaidFiddler.Patch and CM3D2.MaidFiddler.Sybaris.Patcher)
+### Purpose
+The patcher contains code responsible for linking the hooks introduced in `CM3D2.MaidFiddler.Hook` assembly with the appropriate in-game methods. Moreover, the patcher also changes the accessibility of a few member fields allowing Maid Fiddler to "fiddle" with the game more efficiently.
+
+### Static and dynamic patching
+Maid Fiddler provides its patcher in two flavours: static (`CM3D2.MaidFiddler.Patch`) and dynamic (`CM3D2.MaidFiddler.Sybaris.Patcher`). The differences are as follows:
+
+* The **static** patch must be applied manually using *ReiPatcher* every time Assembly-CSharp.dll is replaced (either after an update, a backup or a fresh install). The patched version of Assembly-CSharp.dll replaces the original, and thus the patch doesn't need to be applied every time before the game is run.
+* The **dynamic** patch is applied automatically every time before the game is run. The patch is only temporary and does not affect the original Assembly-CSharp.dll in any way. That way the user doesn't need to worry about running patchers and backing up assemblies. Dynamic patching is done through Sybaris, which is why it does not require a working ReiPatcher setup.
+
+Both patchers contain exactly the same patching code with a few minor differences in the API. Since the static patcher contains more code, we shall take a look at it first.
+
+### Mono.Cecil and Cecil.Inject
+ReiPatcher (and Sybaris) uses Mono.Cecil to work with Assembly-CSharp.dll. Mono.Cecil provides a high-level API for editing managed CIL (Common Intermediate Language) assemblies. However, Mono.Cecil does not perform any validation nor code optimisation. That being said, patching **must be done right** always -- otherwise the game will not even start. Since Maid Fiddler contains a foison of patches, validation is one of the important aspects to apply a patch successfully. That is why the patchers use Cecil.Inject -- an extension library to Mono.Cecil that contains basic, yet powerful methods to safely inject methods into assemblies. That is why the reader is encouraged to read the Cecil.Inject wiki to understand what methods it contains. Here, we will discuss only some of the core methods of the said library.
+
+### CM3D2.MaidFiddler.Patch
+The `CM3D2.MaidFiddler.Patch` uses ReiPatcher to statically patch Assembly-CSharp.dll.
+
+#### `MaidFiddlerPatcher` class
+The assembly contains only one class -- `MaidFiddlerPatcher`. The class extends `PatchBase` class provided by ReiPatcher. The base class is used by ReiPatcher to find patches and it all the methods needed to apply the patch.
+
+#### Patcher version tag and patch-state check
+In order to prevent the patch from running multiple time on the same assembly, we need to check that it has not been patched already. That is done in `CanPatch` method. All the method does is that it checks that the assembly to patch is really Assembly-CSharp.dll and that it hasn't been patched before with Maid Fiddler. The latter is done by checking if the assembly doesn't have `Patched(TAG)` attribute set to it, where `TAG` is a string that is used to identify the Maid Fiddler patch. As you may notice, in the `Patch` method (that does the patching) one of the last method calls is `SetPatchedAttribute` that adds the above-mentioned tag as an attribute to the assembly. The attribute is provided by ReiPatcher itself.
+
+Note that Maid Fiddler also adds a `MaidFiddlerPatched` attribute using `SetCustomPatchedAttribute` method. The class for the attribute is defined in `CM3D2.MaidFiddler.Hook` and contains only one parameter -- patcher version. The version of the patch is specified in the `PATCHER_VERSION` constant.
+
+Here are some important guidelines considering the patcher version:
+* **Always** increment the patcher version when changing the functionality of the patcher.
+* Only version increment is permitted. Do not set the value to a lower one than it was before (except only for testing purposes).
+* If the patcher version is changed, update the supported patcher versions in `CM3D2.MaidFiddler.Plugin`. Otherwise Maid Fiddler will display an error message and won't load. More information on that in the overview of `CM3D2.MaidFiddler.Plugin`.
+
+#### Loading external assemblies
+Assembly loading is done in `PrePatch` method. The method uses `RPConfig.RequestAssembly` to load the assemblies that require patching. Additional assemblies (like `CM3D2.MaidFiddler.Hook`) is loaded with `AssemblyLoader.LoadAssembly` method provided by Cecil.Inject.
+
+#### Patching method
+The `Patch` method contains of the following parts:
+
+1. Loading needed Assembly-CSharp classes that contain the methods to patch
+2. Loading hook classes from `CM3D2.MaidFiddler.Hook`
+3. Loading references to the hook methods
+4. Patching in-game methods
+5. Patching in-game fields
+
+The method uses the `GetMethod` extension method provided by Cecil.Inject to find the needed methods the require patching or that are the hooks. Refer to the Cecil.Inject wiki or the source code of the library for more information on that.
+
+Most importantly you can see that the patching method contains a bunch of for-loops that iterate over different value groups of `MaidChangeType`. As documented [above](#maidchangetype-and-playerchangetype-to-automate-patching), the groups contain methods of the same type and are linked to the same hook method. As an illustration, consider the following snippet:
+
+```csharp
+// Notice how we iterate over the "Add/Set (int)" group
+for (int i = (int) MaidChangeType.Care; i <= (int) MaidChangeType.TotalEvaluation; i++)
+{
+    WritePreviousLine($"Add{typeNames[i]}"); // Simply prints the name of the method being patched to the console.
+    // Note the name of the method we hook: Add + <name of the value>.
+    // For instance, when i = MaidChangeType.Care, the method hooked will be AddCare.
+    maidParam.GetMethod($"Add{typeNames[i]}")
+             .InjectWith(statusChangeHook, 0, i, features1, typeFields: new[] {maidParam.GetField("maid_")});
+
+    WritePreviousLine($"Set{typeNames[i]}"); // Simply prints the name of the method being patched to the console.
+    // We use InjectWith method provided by Cecil.Inject. Refer to its documentation to understand what the parameters do.
+    maidParam.GetMethod($"Set{typeNames[i]}")
+             .InjectWith(statusChangeHook, 0, i, features1, typeFields: new[] {maidParam.GetField("maid_")});
+}
+```
+
+The snippet's function can be read in as follows: for each method in the *Add/Set (int)* group, hook the method `MaidStatusChangeHooks.OnStatusChanged` to methods `Add<name>` and `Set<name>` where `<name>` is the name of the value in the group. Additional injection parameters specify that the call to the hook must be added at the beginning of the methods; that the hook method must receive the name of the group value (the tag) and the `maid_` field from `MaidParam` class; and that the hook method is allowed to prevent the original methods from executing.
+
+There are also `PatchFuncEnum` and `PatchFuncEnumBool` that are used instead of the functionality provided by Cecil.Inject. That is done because Cecil.Inject is too "strict" on validation hook method arguments, which is why it would require to create separate hooks for at least 4 methods. Instead, the problem is solved by doing doing a manual IL code injection and relying on the fact that CIL will automatically cast the arguments to the needed value.
+
+Lastly, the patch uses `ChangeAccess` method provided by Cecil.Inject to make some of the private fields public. That is done because Maid Fiddler needs to change some of the values of some structures which are impossible to edit using Reflection without a risk of creating a data race.
+
+### CM3D2.MaidFiddler.Sybaris.Patcher
+The dynamic patcher contains the same code as the static patcher, but with a few exceptions. Those are:
+* The assembly's name must end with Patcher. Otherwise Sybaris will not use it.
+* The `MaidFiddlerPatcher` class is static and does not extend any other classes.
+* No patch-state checks are done because they are not needed (the patcher assumes we always patch a clean version of Assembly-CSharp.dll).
+* The assemblies that need to be patched are specified in `TargetAssemblyNames` array.
+* The hook assembly is loaded in the `Patch` method.
+* There **must not be** any references to Assembly-CSharp.dll. That means that, for instance, `GetMethod` calls that search for a method by parameters must be replaced with its string alternative.
+* There are no logging methods because Sybaris doesn't have a console to log the patching information to.
+
+### General patcher guidelines
+To wrap up, here are main things to consider when working on the patcher:
+* **Minimize the number of hooks.** Consider if there is already a hook that solves the problem or if the problem can be solved otherwise. Prefer adding more calls to the same hook method than creating a hook for each method separately. That way `CM3D2.MaidFiddler.Hook` will be compact and there will be a small chance of making a "broken" hook.
+* **Prefer using Cecil.Inject** to writing raw IL injections. Cecil.Inject makes sure the injection is valid and will provide exact information on possible errors.
+* **Log every injection/modification.** If an issue occurs during patching, locating the issue will be much easier.
+* **Update both static and dynamic patchers.** Make sure both patch the exact same things.
+* **Increment the version every time** you update the patcher.
