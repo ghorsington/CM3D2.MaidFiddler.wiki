@@ -34,7 +34,7 @@ As for `OrderDirection`, the value can be either `Ascending` or `Descending` (se
 
 ## Issues
 #### Q: Maid Fiddler does not load when I press the key combination I specified. What do I do?
-**A:** First of all, make sure you have followed the installation instructions (found in the README, in the original thread on HongFire or [this wiki](../Installation-and-basic-usage)) to the point (especially the patching step). Also verify that you have the latest requirements installed (found on [the wiki](../Installation-and-basic-usage#requirements) as well). If that does not help, you can try to do a full re-patch by restoring a fresh version Assembly-CSharp.dll (found in the game update installers) and running ReiPatcher.
+**A:** First of all, make sure you have followed the installation instructions (found in the README, in the original thread on HongFire or [this wiki](./Installation-and-basic-usage)) to the point (especially the patching step). Also verify that you have the latest requirements installed (found on [the wiki](../Installation-and-basic-usage#requirements) as well). If that does not help, you can try to do a full re-patch by restoring a fresh version Assembly-CSharp.dll (found in the game update installers) and running ReiPatcher.
 
 Some users have also reported that the key combination does not work for them. You can change this according to [this guide](#q-how-do-i-change-the-key-which-opens-maid-fiddler).
 
