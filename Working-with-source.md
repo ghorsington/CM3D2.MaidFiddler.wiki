@@ -254,3 +254,39 @@ To wrap up, here are main things to consider when working on the patcher:
 * **Log every injection/modification.** If an issue occurs during patching, locating the issue will be much easier.
 * **Update both static and dynamic patchers.** Make sure both patch the exact same things.
 * **Increment the version every time** you update the patcher.
+
+## CM3D2.MaidFiddler.Plugin overview  
+The core of Maid Fiddler is the plugin project itself. The plugin contains the code for the GUI, its logic, the CM3D2/Unity Engine data wrappers and event handlers for the events defined in CM3D2.MaidFiddler.Hook.
+
+This overview covers how Maid Fiddler's GUI is initialized and disposed of, how the GUI logic is (roughly) performed, how Maid Fiddler changes and reacts to changes in CM3D2. In addition, some other important concepts, like logging, error asserting and version checking are mentioned.
+
+### The tool's lifespan during runtime
+Maid Fiddler uses UnityInjector mainly to launch itself when the game starts. The launching is performed in `MaidFiddler` class that is basically a `MonoBehaviour` with UnityInjector-specific code, like configuration loading. The lifespan of Maid Fiddler can be thus described in the following steps:  
+
+0. Perform patch verification.
+1. Load the configuration file and parse it (done in `LoadConfig` method). If parsing fails for some variable, load the default value for it (the defaults are specified in the beginning of `MaidFiddler` class).
+2. Create a thread for the GUI.
+3. Poll keyboard for the key combination to open the GUI (done in `Update` method).
+4. Open the GUI (either creates an instance of the GUI or opens it) if the key combination has been pressed.
+5. Poll for changes in the maid lists (done in `Update` method) and perform normal Maid Fiddler operations.
+6. Dispose of the GUI when not needed (either an error occurred or the game is closing).
+
+#### Patch verification
+The execution of Maid Fiddler's code starts from the `Awake` method in `MaidFiddler` class. The very first thing that is done is patch version checking (using `CheckPatcherVersion` method from `FiddlerUtils`). The method checks that Assembly-CSharp has the `MaidFiddlerPatched` attribute (from CM3D2.MaidFiddler.Hook) on the `Maid` class and that the version of the patch is inclusively between `MaidFiddler.SUPPORTED_PATCH_MIN` and `MaidFiddler.SUPPORTED_PATCH_MAX`. If the previous check fails, Maid Fiddler displays an appropriate warning message and destroys its `MonoBehaviour`.  
+For more information on the patch verification refer to the previous overviews.
+
+Important things to remember:
+* **Change patcher version** every time its functionality is altered.
+* **Remember to keep the supported versions up to date** with the patcher.
+
+#### Creating the GUI and updating maid list
+The GUI itself is created in its own separate thread. That way Maid Fiddler does not interfere with the game when not needed -- game event handling is done with the hook events. Every operation that requires Maid Fiddler's `MonoBehaviour` to communicate with the GUI should be done asynchronously.
+
+Currently Maid Fiddler GUI uses `MonoBehaviour` to perform two main operations: updating the list of loaded maids and updating the GUI after a hook event has been raised. The former is done in the `Update` method and is there because that way Maid Fiddler can react to changes in any events -- otherwise one would have to identify each method that possibly changes the layout of loaded maids and add a hook to it. The latter function is done in `LateUpdate` method and is used to prevent possible data races when values change. If the hook events were processed just as they came, there would be a small chance that CM3D2 could edit the same property at the same time Maid Fiddler would do so, thus causing a data race. That is why all GUI and hook event updates are instead queued and performed after the game's logic.
+
+A few notes regarding maid lists and event queues:
+* Since using event queues should prevent data races, some changes in the GUI or the game are not immediate.
+* The concept is not final and probably should be changed. The proposed changes are the following:
+    - Replace maid list updating with hooks to methods that change loaded maids. The less the GUI is connected to the `MonoBehaviour`, the better.
+    - Disregard the data race and do immediate GUI updates. Might cause desynchronization, though.
+    - Keep the event queue and instead replace patching of `MaidParam.status_` with using Reflection in the plugin. That way it would be possible to build the solution in one pass.
