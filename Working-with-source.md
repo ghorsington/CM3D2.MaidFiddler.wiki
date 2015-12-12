@@ -1,5 +1,6 @@
-# WIP (Work In Progress)
-This page is work in progress! Some parts may still change!
+# Release 1
+This is the first release of the "Working with source" page.
+This documentation describes Maid Fiddler Beta 0.7 and earlier versions.
 
 ***
 
@@ -23,6 +24,11 @@ This page is intended for those who want to contribute to Maid Fiddler in the fo
     4. [`CM3D2.MaidFiddler.Patch`](#cm3d2maidfiddlerpatch)
     5. [`CM3D2.MaidFiddler.Sybaris.Patcher`](#cm3d2maidfiddlersybarispatcher)
     5. [General patcher guidelines](#general-patcher-guidelines)
+4. [`CM3D2.MaidFiddler.Plugin` overview](#cm3d2maidfiddlerplugin-overview)
+    1. [The tool's lifespan during runtime](#the-tools-lifespan-during-runtime)
+    2. [Structure of the GUI](#structure-of-the-gui)
+    3. [`MaidInfo` and `PlayerInfo` wrappers](#maidinfo-and-playerinfo-wrappers)
+    4. [Summary and suggestions](#summary-and-suggestions)
 
 ## Building
 The solution files are included in the repository, but before compiling you must download and add a reference to some assemblies.
@@ -260,6 +266,8 @@ The core of Maid Fiddler is the plugin project itself. The plugin contains the c
 
 This overview covers how Maid Fiddler's GUI is initialized and disposed of, how the GUI logic is (roughly) performed, how Maid Fiddler changes and reacts to changes in CM3D2. In addition, some other important concepts, like logging, error asserting and version checking are mentioned.
 
+Note that all the detailed implementation is found in the source code itself. This part is merely to point out the basic structure.
+
 ### The tool's lifespan during runtime
 Maid Fiddler uses UnityInjector mainly to launch itself when the game starts. The launching is performed in `MaidFiddler` class that is basically a `MonoBehaviour` with UnityInjector-specific code, like configuration loading. The lifespan of Maid Fiddler can be thus described in the following steps:  
 
@@ -270,6 +278,8 @@ Maid Fiddler uses UnityInjector mainly to launch itself when the game starts. Th
 4. Open the GUI (either creates an instance of the GUI or opens it) if the key combination has been pressed.
 5. Poll for changes in the maid lists (done in `Update` method) and perform normal Maid Fiddler operations.
 6. Dispose of the GUI when not needed (either an error occurred or the game is closing).
+
+While configuration loading and parsing is rather a trivial task, one must separately mention patch verification, the usage of `Update` methods provided by `MonoBehaviour` and the disposal of the plugin resources.
 
 #### Patch verification
 The execution of Maid Fiddler's code starts from the `Awake` method in `MaidFiddler` class. The very first thing that is done is patch version checking (using `CheckPatcherVersion` method from `FiddlerUtils`). The method checks that Assembly-CSharp has the `MaidFiddlerPatched` attribute (from CM3D2.MaidFiddler.Hook) on the `Maid` class and that the version of the patch is inclusively between `MaidFiddler.SUPPORTED_PATCH_MIN` and `MaidFiddler.SUPPORTED_PATCH_MAX`. If the previous check fails, Maid Fiddler displays an appropriate warning message and destroys its `MonoBehaviour`.  
@@ -290,3 +300,70 @@ A few notes regarding maid lists and event queues:
     - Replace maid list updating with hooks to methods that change loaded maids. The less the GUI is connected to the `MonoBehaviour`, the better.
     - Disregard the data race and do immediate GUI updates. Might cause desynchronization, though.
     - Keep the event queue and instead replace patching of `MaidParam.status_` with using Reflection in the plugin. That way it would be possible to build the solution in one pass.
+
+#### Disposal of resources
+Albeit being in a separate thread, Maid Fiddler still depends on the game's main message loop and its thread -- as witnessed by the usage of `Update` and `LateUpdate`. The dependency is also used when closing the GUI and disposing of the resources it uses. Said dependency on the main thread is due to having Maid Fiddler as a plugin instead of as a standalone application. One of the side-effects of having this dependency is that failing to properly dispose of the plugin may cause in game crashing on close. Of course, the problem is merely cosmetic: no important data is lost when the game is closed, but having an error message may be interpreted wrongly by some end-users. That is why it is important to handle Maid Fiddler's resources and properly destroy the GUI on close.
+
+Since Beta 0.6, Maid Fiddler should cause less crashes on disposal, but issues may still arise. The real reason is still unknown to me, but I suspect that the crashes are caused by somewhat poor thread synchronization (which on one hand should not be the issue, since inter-thread methods are called using asynchronous invoking, but on the contrary Mono itself may be to blame). All in all, fixing this issue is one of the more minor priorities.
+
+To summarize, remember the following when working with the plugin to ensure the plugin is destroyed properly:
+
+* Maid Fiddler has its own override of `Close` method that should be called when closing the GUI.
+* If you add new hook event handlers, remember to **remove them when the GUI is closing**. This is done in `RemoveHookCallbacks` method found in `MaidFiddlerGUI.Hooks`.
+* Call methods between threads asynchronously. Since CM3D2 uses Mono that supports .NET Framework 3.5, you can do that by using `BeginInvoke` method (or the `InvokeAsync` helper method found in `GUIHelper`).
+* Even though the GC should take care of most of resources, manually disposing of some of them might actually help.
+
+### Structure of the GUI
+The GUI is the main part of Maid Fiddler and is located in the `MaidFiddlerGUI` class. Since the GUI has a lot of components and the logic related to it, the class itself is divided into multiple partial classes. (Almost) All the partial classes follow the naming convention `MaidFiddlerGUI.*.cs` where `*` is a tag that gives an idea of what methods or fields the part contains. Below is a list of current GUI parts and what methods they contain.
+
+| Class tag | Basic description |
+| --------- | ----------------- |
+| No tag | Contains the constructor that initializes all the other parts of the GUI. Also has generic methods to render the maid list and manage some of the GUI. |
+| `Cheats` | Contains the cheat methods |
+| `Classes` | Contains methods for maid/yotogi classes tab (tab initialization and update logic). |
+| `Controls` | Generic methods to create/initialize basic text boxes/check boxes for appropriate `MaidChangeType`/`PlayerChangeType` values. Also methods to handle setting/updating those fields. |
+| `Designer` | Initializes the GUI and its general components. Generated by Visual Studio and is not really meant to be edited by itself.
+| `Game` | Methods for initializing and handling "Game and salon" tab. |
+| `Hooks` | Event handlers for the hooks specified in CM3D2.MaidFiddler.Hook. |
+| `Info` | Methods for initializing and handling "General maid info" tab. |
+| `Maids` | Contains methods to handle loaded maids list. Mainly maid comparison, reloading and updating. |
+| `Misc` | Method for initializing and handling "Propensity and features" tab. |
+| `Player` | Methods for updating player values (Just like `Maids`, but for player). |
+| `Skills` | Methods for initializing and handling "Skills" tab. |
+| `Stats` | Methods for initializing and handling "Maid parameters" tab. |
+| `Work` | Methods for initializing and handling "Work" tab. |
+
+In addition to those, there is also `GUIHelper` that has a few additional helper methods.
+
+While the structure of different partial classes vary, most of them (especially for separate tabs) are almost the same:
+
+* A method to initialize the components and insert the right translations using the `Resources` class. This name is usually named `Init<TabName>` where `<TabName>` is the name of the tab.
+* Method(s) to handle the events when a user (or the game) changes the value within a control.
+
+Only one important piece of advice can be given: put the functionality in appropriate classes. That way finding the methods should be really easy.
+
+### `MaidInfo` and `PlayerInfo` wrappers
+As mentioned before, Maid Fiddler has its own wrapper classes for maids (`MaidInfo`) and the player (`PlayerInfo`). The structure of both is roughly the same: both contain methods to get in-game values and update the GUI, methods to set in-game values specified by user through the GUI, references to the maid/player objects and dictionaries that map different `MaidChangeType`/`PlayerChangeType` to aforementioned setters/getters. In addition to those, `MaidInfo` also contains value locks for a certain maid.
+
+#### About value updating
+You may notice that the different GUI tabs have some kind of special boolean values that determine when the GUI calls the appropriate value setter from either `MaidInfo` or `PlayerInfo` (for instance one of those boolean values/lists is `valueUpdate` located in `MaidFiddlerGUI.Info`). Those boolean switches are crucial to prevent infinite loops of GUI updating and setting in-game values. To understand those boolean switches, here are the basic events of a single GUI component in Maid Fiddler:
+
+1. Wait for user input.
+2. If the in-game value is changed by the game, and appropriate method in `MaidInfo` or `PlayerInfo` is called to update the value in the component.
+3. If the value in the component is updated (either by user or Maid Fiddler itself), an appropriate `MaidInfo` or `PlayerInfo` method is called to update the in-game value.
+
+You may notice there an issue: event 3. causes event 2. to happen and vice versa, creating and infinite loop. To prevent this, the GUI components have a special boolean switch, which can be either `true` or `false`. When event 3. occurs, the component that is being updated checks the value of its own switch: if set to `true`, it means that event 3. was caused automatically by event 2. and thus the component does not call the setter method from `MaidInfo` or `PlayerInfo` and instead sets the switch to `false`; instead if the switch is `false`, the setter method is called.  
+On the contrary, when event 2. occurs, the updater method in `MaidInfo` or `PlayerInfo` sets the appropriate switch to `true` before setting the value and sets it back to `false` after completing the task.
+
+Finally, here are some notes on what should be remembered and what should be "fixed":
+
+* If you create a new controller, remember that it has an appropriate switch implemented. Otherwise it might cause the aforementioned infinite event loop.
+* Currently some boolean switch implementations are inconsistent and should be fixed.
+
+### Summary and suggestions
+
+Here is a brief summary and some notes on what could be fixed or reimplemented:
+
+* **Remember logging!** Logging is done with the `Debugger` class provided by Maid Fiddler. In order to see the debugger logs, build Maid Fiddler with the "Debug" build setting. Since Mono (at least in Unity) doesn't allow to hook JIT debuggers (at least Visual Studio ones) in itself, logging onto the debugger console of UnityInjector is crucial in finding errors.
+* **Use `Debugger.Assert` in error-prone parts!** Maid Fiddler provides its own `Assert` method that takes a delegate and executes it. If an exception is thrown, Maid Fiddler will create an error log. Use this method whenever you are dealing with code parts that might break easily (either because of new CM3D2 versions or users' "stupidity").
+*  **Dev note:** Currently `MaidInfo` are quite memory-heavy, since one is created for each maid and each wrapper creates its own large delegate list to handle value updates. Another possibility would be to create a one single giant wrapper class for all parameter updaters which would the in turn call appropriate updaters for the selected `MaidInfo`. That way instead of having multiple dictionaries that map `MaidChangeType` to a certain method in a certain `MaidInfo` there would be only one such static dictionary. On the other hand that would require to increase the number of updater methods by almost two times (one static method for the dictionary, another for a single `MaidInfo`).
