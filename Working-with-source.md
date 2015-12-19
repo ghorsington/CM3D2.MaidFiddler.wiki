@@ -71,8 +71,10 @@ You may be able to skip this step if the patcher/hook haven't been changed.
 3. Replace the Assembly-CSharp.dll used by the compiler with the patched one.
 
 #### Plugin building
-1. Build the solution. It now should be able to also build the plug-in, since the compiler will use the patched Assembly-CSharp.dll.
-2. If the plug-in has failed to be built, check the references and that the patcher building phase was performed successfully.
+
+1. Build the patches. Skip this step if patch building phase has been done.
+2. Build the solution. It now should be able to also build the plug-in, since the compiler will use the patched Assembly-CSharp.dll.
+3. If the plug-in has failed to be built, check the references and that the patcher building phase was performed successfully.
 
 ## CM3D2.MaidFiddler.Hook overview
 In this section you will be given an overview of the hook project, how hooks are added and how they are wrapped into events.
