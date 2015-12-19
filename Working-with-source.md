@@ -2,6 +2,8 @@
 This is the first release of the "Working with source" page.
 This documentation describes Maid Fiddler Beta 0.7 and earlier versions.
 
+Expect typos and minor errors.
+
 ***
 
 This page is intended for those who want to contribute to Maid Fiddler in the form of source-code. This page contains information on how to build from source and how to work with the source. 
@@ -32,6 +34,8 @@ This page is intended for those who want to contribute to Maid Fiddler in the fo
 
 ## Building
 The solution files are included in the repository, but before compiling you must download and add a reference to some assemblies.
+
+Personally, I use Visual Studio to build the assemblies, but other IDEs may be used. Raw MSBuild setup may require some additional configuration.
 
 ### Required assemblies
 To successfully build Maid Fiddler from source, the following assemblies/executables are required
