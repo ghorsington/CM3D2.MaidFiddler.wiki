@@ -1,6 +1,6 @@
-# Release 1
+# Release 1.1
 This is the first release of the "Working with source" page.
-This documentation describes Maid Fiddler Beta 0.7 and earlier versions.
+This documentation describes Maid Fiddler Beta 0.8 and earlier versions.
 
 Expect typos and minor errors.
 
@@ -59,6 +59,8 @@ Here is a table of what assemblies each of the projects in Maid Fiddler must ref
 
 Note that `CM3D2.MaidFiddler.Hook` is also one of the required references. The reference is basically achieved by referencing the project, not the hook DLL itself.
 
+For the sake of simplicity, simply copy all the needed DLLs into the `Libs` folder located at the project's root.
+
 ### Building phases
 
 The project must be built in two phases: the patcher building phase and the plug-in building phase. The reason for this is explained in the later parts of this page.
@@ -72,6 +74,7 @@ You may be able to skip this step if the patcher/hook haven't been changed.
 
 #### Plugin building
 
+0. Perform the first phase (patcher building) first if you haven't done so yet.
 1. Build the patches. Skip this step if patch building phase has been done.
 2. Build the solution. It now should be able to also build the plug-in, since the compiler will use the patched Assembly-CSharp.dll.
 3. If the plug-in has failed to be built, check the references and that the patcher building phase was performed successfully.
