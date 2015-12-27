@@ -9,9 +9,26 @@ The latest 'official' translations can be found in the [Resources folder](https:
 * [English (bundled with the official builds)](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/ENG.txt)
 
 ## How to install
-Download the translation file of your choice, rename it to `labels.txt` and place into `UnityInjector\Config\MaidFiddler`. Overwrite if prompted.
+Download the translation file of your choice and place it into `UnityInjector\Config\MaidFiddler\Translations`. Overwrite if prompted.
+
+*For Beta 0.7 and older versions:* Rename the downloaded file to `labels.txt` and place it into `UnityInjector\Config\MaidFiddler`.
 
 ## How to translate and contribute
 Feel like translating? Download the [English translation](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/ENG.txt) (or any other one found in the [Resources folder](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources/Translations)) and use it as a template to make your own translation.
 
 Consider also contributing to the development of Maid Fiddler by providing your translation to the public! Just contact **denikson** either on [HongFire by PM](http://www.hongfire.com/forum/private.php?do=newpm&u=1347954), GitHub by making pull requests or any other mean of communication!
+
+### Upgrading translation files to Beta 0.8
+Since Beta 0.8, Maid Fiddler allows to load multiple translation files. To make the translation file compatible with Maid Fiddler Beta 0.8+, do the following:
+
+#### 1. Add description tag
+At the beginning of the translation file, add the following line
+
+```
+#MAIDFIDDLER_TRANSLATION "<Language>" "<Version>" "<Authors>"
+```
+
+Replace `<Language>` with the language name (e.g. English, Русскии́ or 中文), `<Version>` with the translation file version, and `<Authors>` with the name(s) of the author(s). If you don't need a certain value, simply leave it empty by writing `""`.
+
+#### 2. Name the translation file appropriately
+Finally, name the text file appropriately. The translation file must always be a `.txt` file, but the name of the file itself can be chosen freely. However, it is highly suggested to use a 3-letter language code as the name. Most of the well-known language codes are defined in the [ISO 639-3](https://en.wikipedia.org/wiki/ISO_639-3) standard, and even more codes can be found in the [ISO 639-6](https://en.wikipedia.org/wiki/ISO_639-6) standard.
