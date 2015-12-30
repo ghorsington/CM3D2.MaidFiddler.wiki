@@ -33,7 +33,7 @@ The file structure of Maid Fiddler for ReiPatcher is the following (folders are 
             |-- +Images
                 |-- no_thumbnail.png
 
-**Note:** If you are building from source, you can find `ENG.txt` and `no_thumbnail.png` from the [Resources](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources) folder. There might be multiple UI Translations available -- simply pick the one of your choice and rename it to `labels.txt`.
+**Note:** If you are building from source, you can find `ENG.txt` and `no_thumbnail.png` from the [Resources](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources) folder. There might be multiple UI Translations available.
 
 The installation process is as follows (assuming the previous file structure)
 
@@ -62,7 +62,7 @@ The file structure of Maid Fiddler for Sybaris is the following (folders are pre
             |-- +Images
                 |-- no_thumbnail.png
 
-**Note:** If you are building from source, you can find `ENG.txt` and `no_thumbnail.png` from the [Resources](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources) folder. There might be multiple UI Translations available -- simply pick the one of your choice and rename it to `labels.txt`.
+**Note:** If you are building from source, you can find `ENG.txt` and `no_thumbnail.png` from the [Resources](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources) folder. There might be multiple UI Translations available.
 
 The installation process is as follows (assuming the mentioned file structure)
 
