@@ -2,9 +2,8 @@
 Every problem is worth reporting -- that way they can be fixed. However, before sending a message about every single issue and therefore fill the thread/my inbox with pointless reports, attempt to troubleshoot yourself with the following guide:
 
 1. Run ReiPatcher. If the problem is in the patcher, ReiPatcher will let you know.
-2. Make sure you have all the **latest** [requirements](../Installation-and-basic-usage#requirements) installed and configured properly.
 2. Check that you have put all the DLLs and external files in the Maid Fiddler archive in their appropriate locations. Refer to the README that comes with this plug-in.
-3. Make sure you have all the required libraries and tools installed. If Maid Fiddler refuses to be patched, you most likely have forgotten to install Cecil.Inject.
+3. Make sure you have all the **latest** [required libraries and tools](../Installation-and-basic-usage#requirements) installed. If Maid Fiddler refuses to be patched, you most likely have forgotten to install Cecil.Inject.
 4. Attempt to re-patch Assembly-CSharp.dll. ReiPatcher creates a backup of the DLL before it patches it. Restore the backup and attempt to run ReiPatcher again.
 5. If the patch is applied successfully, but Maid Fiddler crashes when used, enable the debug console to check for possible errors. That can be done by changing the `Enable` value to True in `<CM3D2 Directory>\UnityInjector\Config\DebugPlugin.ini`. That way when Maid Fiddler crashes, you may see an error message in the game's debug console.
 6. It also may be possible that Maid Fiddler manages to catch the error and show an error message. If that is the case, consult the error message on where to obtain the error log.
