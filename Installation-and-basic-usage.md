@@ -41,6 +41,8 @@ The installation process is as follows (assuming the previous file structure)
    * Choose x86 or x64 depending on the executable you use to play the game.
 2. Copy the contents of "Patches" folder into `<ReiPatcher Install Directory>\Patches`
 3. Copy the contents of "UnityInjector" folder into `<CM3D2 Install Directory>\UnityInjector`
+4. Run ReiPatcher and make sure Maid Fiddler Patch was applied without errors
+5. Run the game
 
 ## Installation (Sybaris)
 The file structure of Maid Fiddler for Sybaris is the following (folders are prefixed with `+`, contents of a folder with `|--`):
