@@ -32,3 +32,5 @@ Replace `<Language>` with the language name (e.g. English, Русскии́ or �
 
 #### 2. Name the translation file appropriately
 Finally, name the text file appropriately. The translation file must always be a `.txt` file, but the name of the file itself can be chosen freely. However, it is highly suggested to use a 3-letter language code as the name. Most of the well-known language codes are defined in the [ISO 639-3](https://en.wikipedia.org/wiki/ISO_639-3) standard, and even more codes can be found in the [ISO 639-6](https://en.wikipedia.org/wiki/ISO_639-6) standard.
+
+The list of ISO 639-3 codes can be found on [Wikipedia](https://en.wikipedia.org/wiki/List_of_ISO_639-3_codes).
