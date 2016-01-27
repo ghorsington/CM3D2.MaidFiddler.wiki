@@ -23,7 +23,7 @@ The file structure of Maid Fiddler for ReiPatcher is the following (folders are 
     |-- CM3D2.MaidFiddler.Hook.dll
     
     +UnityInjector
-    |-- CM3D2.MaidFiddler.Patch.dll
+    |-- CM3D2.MaidFiddler.Plugin.dll
     |-- +Config
         |-- MaidFiddler.ini
         |-- +MaidFiddler
@@ -54,7 +54,7 @@ The file structure of Maid Fiddler for Sybaris is the following (folders are pre
     |-- CM3D2.MaidFiddler.Hook.dll
     
     +UnityInjector
-    |-- CM3D2.MaidFiddler.Patch.dll
+    |-- CM3D2.MaidFiddler.Plugin.dll
     |-- +Config
         |-- MaidFiddler.ini
         |-- +MaidFiddler
