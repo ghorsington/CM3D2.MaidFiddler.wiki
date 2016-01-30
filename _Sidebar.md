@@ -1,5 +1,4 @@
 **Basic Guide**
-* [Home](./)
 * [Installation and basic usage](./Installation-and-basic-usage)
 * [Translations](./Translations)
 
