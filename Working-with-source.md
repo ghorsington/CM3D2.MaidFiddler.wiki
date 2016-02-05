@@ -33,9 +33,7 @@ This page is intended for those who want to contribute to Maid Fiddler in the fo
     4. [Summary and suggestions](#summary-and-suggestions)
 
 ## Building
-The solution files are included in the repository, but before compiling you must download and add a reference to some assemblies.
-
-Personally, I use Visual Studio to build the assemblies, but other IDEs may be used. Raw MSBuild setup may require some additional configuration.
+The solution files are included in the repository, 
 
 ### Required assemblies
 To successfully build Maid Fiddler from source, the following assemblies/executables are required
@@ -48,7 +46,9 @@ To successfully build Maid Fiddler from source, the following assemblies/executa
 You can download the libraries/programs from the *Installation* section.
 
 ### Assembly references
-Here is a table of what assemblies each of the projects in Maid Fiddler must reference.
+The solution and project files should be already set up with all the required references -- just put the required assemblies into the `Libs` folder found at the root of the repository.
+
+In case one wants to manually create the references, here is a table of what assemblies each of the projects in Maid Fiddler must reference.
 
 | Project | Required assembly references (besides .NET assemblies) |
 | ------- | ---------------------------- |
@@ -59,11 +59,10 @@ Here is a table of what assemblies each of the projects in Maid Fiddler must ref
 
 Note that `CM3D2.MaidFiddler.Hook` is also one of the required references. The reference is basically achieved by referencing the project, not the hook DLL itself.
 
-For the sake of simplicity, simply copy all the needed DLLs into the `Libs` folder located at the project's root.
-
 ### Building phases
+If you have msbuild or Visual Studio installed, you can simply run `build.bat` found at the root of the repository. Follow the directions that are shown in the console window to successfully build all Maid Fiddler assemblies.
 
-The project must be built in two phases: the patcher building phase and the plug-in building phase. The reason for this is explained in the later parts of this page.
+To manually build Maid Fiddler, the project must be built in two phases: the patcher building phase and the plug-in building phase. The reason for this is explained in the later parts of this page.
 
 #### Patcher building
 You may be able to skip this step if the patcher/hook haven't been changed.
