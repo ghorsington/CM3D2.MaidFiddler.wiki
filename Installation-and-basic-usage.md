@@ -9,7 +9,12 @@ In order to install Maid Fiddler, the following libraries/programs are needed:
 * Cecil.Inject 1.1+ ([**HongFire**](http://www.hongfire.com/forum/showthread.php/444581-Cecil-Inject-An-extension-to-Mono-Cecil-1-0-1), [**GitHub**](https://github.com/denikson/Mono.Cecil.Inject))
 
 ## Getting Maid Fiddler
-You can either clone this repository and build the assemblies from source or download the latest build from [HongFire](http://www.hongfire.com/forum/showthread.php/445102-Maid-Fiddler-A-real-time-game-manipulator).
+To get Maid Fiddler you can either
+
+* Download the latest distribution from [**Releases page**](../releases) or
+* Build the latest version from source. The guide can be found [here](./Working-with-source#building).
+
+Versions prior to Beta 0.8c can be downloaded from [HongFire](http://www.hongfire.com/forum/showthread.php/445102-Maid-Fiddler-A-real-time-game-manipulator-BETA-0-8b?p=3716334#post3716334).
 
 **Note:** The build available on HongFire might not be up-to-date. Either wait for the new builds to come out or build the tool yourself.
 
