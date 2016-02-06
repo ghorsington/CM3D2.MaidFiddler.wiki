@@ -1,4 +1,4 @@
-# FAQ
+# Questions
 **Installation and updating**
 
 1. [How do I properly update the tool?](#q-how-do-i-properly-update-the-tool)
@@ -23,6 +23,7 @@
 4. [My game doesn't load after I installed Maid Fiddler. What is happening?](#q-my-game-doesnt-load-after-i-installed-maid-fiddler-what-is-happening)
 5. [Why does the GUI have randomly disappearing scroll bars and other visual artifacts?](#q-why-does-the-gui-have-randomly-disappearing-scroll-bars-and-other-visual-artifacts)
 
+# Answers
 ## Installation and updating
 #### Q: How do I properly update the tool?
 **A:** If you are a Sybaris user, simply replace the old files with new ones. Otherwise it depends on the version of Maid Fiddler. Simply refer to the README found in the official builds or the original post on [HongFire](http://www.hongfire.com/forum/showthread.php/445102-Maid-Fiddler-A-real-time-game-manipulator) for information on how to update the tool.
