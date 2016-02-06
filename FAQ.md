@@ -31,7 +31,7 @@
 ## Features
 #### Q: How do I configure Maid Fiddler?
 **A:** Since *Beta 0.8* you can change settings within Maid Fiddler by opening the `Other` menu in the tool's toolbar.
-In all versions the settings can be changed by editing `MaidFiddler.ini` file found in `UnityInjector\Config` directory.
+In all versions (older and newer), the settings can be changed by editing `MaidFiddler.ini` file found in `UnityInjector\Config` directory.
 
 #### Q: How do I change the key which opens Maid Fiddler?
 **A:** Maid Fiddler comes bundled with a configuration file (MaidFiddler.ini) that is located in `UnityInjector\Config` directory.
