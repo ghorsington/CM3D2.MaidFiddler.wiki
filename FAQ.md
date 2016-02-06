@@ -1,8 +1,37 @@
+# FAQ
+**Installation and updating**
+
+1. [How do I properly update the tool?](#q-how-do-i-properly-update-the-tool)
+
+**Features**
+
+1. [How do I configure Maid Fiddler?](#q-how-do-i-configure-maid-fiddler)
+1. [How do I change the key which opens Maid Fiddler?](#q-how-do-i-change-the-key-which-opens-maid-fiddler)
+2. [I don't like the Western name style. Can I change it to Japanese?](#q-i-dont-like-the-western-name-style-can-i-change-it-to-japanese)
+3. [Can I change the order in which the maids are shown in Maid Fiddler?](#q-can-i-change-the-order-in-which-the-maids-are-shown-in-maid-fiddler)
+4. [I don't see MaidFiddler.ini in my Config directory. How do I fix that?](#q-i-dont-see-maidfiddlerini-in-my-config-directory-how-do-i-fix-that)
+
+**Requests and planned features**
+
+1. [Why doesn't Maid Fiddler have sliders for maids' physical properties? Will it get such a feature?](#q-why-doesnt-maid-fiddler-have-sliders-for-maids-physical-properties-will-it-get-such-a-feature)
+
+**Issues**
+
+1. [Maid Fiddler does not load when I press the key combination I specified. What do I do?](#q-maid-fiddler-does-not-load-when-i-press-the-key-combination-i-specified-what-do-i-do)
+2. [Maid Fiddler crashes when I try to use it. What do I do?](#q-maid-fiddler-crashes-when-i-try-to-use-it-what-do-i-do)
+3. [When I open Maid Fiddler and click on a maid, the GUI closes randomly. Also, when I reopen the GUI, only maid's general information is loading. Did I do something wrong?](#q-when-i-open-maid-fiddler-and-click-on-a-maid-the-gui-closes-randomly-also-when-i-reopen-the-gui-only-maids-general-information-is-loading-did-i-do-something-wrong)
+4. [My game doesn't load after I installed Maid Fiddler. What is happening?](#q-my-game-doesnt-load-after-i-installed-maid-fiddler-what-is-happening)
+5. [Why does the GUI have randomly disappearing scroll bars and other visual artifacts?](#q-why-does-the-gui-have-randomly-disappearing-scroll-bars-and-other-visual-artifacts)
+
 ## Installation and updating
 #### Q: How do I properly update the tool?
 **A:** If you are a Sybaris user, simply replace the old files with new ones. Otherwise it depends on the version of Maid Fiddler. Simply refer to the README found in the official builds or the original post on [HongFire](http://www.hongfire.com/forum/showthread.php/445102-Maid-Fiddler-A-real-time-game-manipulator) for information on how to update the tool.
 
 ## Features
+#### Q: How do I configure Maid Fiddler?
+**A:** Since *Beta 0.8* you can change settings within Maid Fiddler by opening the `Other` menu in the tool's toolbar.
+In all versions the settings can be changed by editing `MaidFiddler.ini` file found in `UnityInjector\Config` directory.
+
 #### Q: How do I change the key which opens Maid Fiddler?
 **A:** Maid Fiddler comes bundled with a configuration file (MaidFiddler.ini) that is located in `UnityInjector\Config` directory.
 In it, you can set the key or key combination to trigger the GUI. Specify either one key or multiple keys separated by a plus sign ('+'). In the latter case, Maid Fiddler will open when the specified keys are pressed at the same time. To see all valid key codes, refer to [Unity API documentation on KeyCode](http://docs.unity3d.com/ScriptReference/KeyCode.html).
@@ -49,4 +78,3 @@ Some users have also reported that the key combination does not work for them. Y
 
 #### Q: Why does the GUI have randomly disappearing scroll bars and other visual artifacts?
 **A:** Mono and WinForms don't go well together. Since Unity uses Mono's implementation of CIL, some of libraries initially maid by Microsoft do not function well with it. Moreover, since the plug-in is run within the game, it is forced to use Mono as its runtime. Trust me, had Unity used Microsoft's CIL, the visuals would be much better.
-
