@@ -6,10 +6,18 @@ As of right now, only a few languages are available, but hopefully the choice wi
 The latest 'official' translations can be found in the [Resources folder](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources/Translations) in the master repository.
 
 ### Currently available translations
-* [English (bundled with the official builds)](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/ENG.txt)
+
+| Language | Language (English name) | Version | Author(s) |
+| ----------- | -------------------- | ------- | --------- |
+| [English](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/ENG.txt) | English | 1.22-3 | Denikson, Algester, CM3D2 Translation Team |
 
 ## How to install
-Download the translation file of your choice and place it into `UnityInjector\Config\MaidFiddler\Translations`. Overwrite if prompted.
+1. Select and download the translation file.
+2. Move the file to `UnityInjector\Config\MaidFiddler\Translations`.
+3. Open CM3D2 and open Maid Fiddler.
+4. Go to `Other > Language` (last toolbar tab, first option).
+5. Select the installed language and press `Apply`.
+
 
 *For Beta 0.7 and older versions:* Rename the downloaded file to `labels.txt` and place it into `UnityInjector\Config\MaidFiddler`.
 
