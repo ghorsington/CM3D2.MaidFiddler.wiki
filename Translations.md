@@ -7,9 +7,9 @@ The latest 'official' translations can be found in the [Resources folder](https:
 
 ### Currently available translations
 
-| Language | Language (English name) | Version | Author(s) |
-| ----------- | -------------------- | ------- | --------- |
-| [English](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/ENG.txt) | English | 1.22-3 | Denikson, Algester, CM3D2 Translation Team |
+| Language | Language (English name) | Version | Supported Maid Fiddler version| Author(s) |
+| ----------- | -------------------- | ------- | --------- | ---- |
+| [English](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/ENG.txt) | English | 1.22-3 |BETA 0.8c| Denikson, Algester, CM3D2 Translation Team |
 
 ## How to install
 1. Select and download the translation file.
