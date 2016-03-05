@@ -10,7 +10,7 @@ This page is intended for those who want to contribute to Maid Fiddler in the fo
 
 ## Table of Contents
 1. [Building](#building)
-    1. [Required assemblies](#requirements)
+    1. [Required assemblies](#required-assemblies)
     2. [Assembly references](#assembly-references)
     3. [Building phases](#building-phases)
 2. [`CM3D2.MaidFiddler.Hook` overview](#cm3d2maidfiddlerhook-overview)
@@ -43,7 +43,7 @@ To successfully build Maid Fiddler from source, the following assemblies/executa
 * Mono.Cecil.dll
 * Mono.Cecil.Inject.dll
 
-You can download the libraries/programs from the *Installation* section.
+You can download the libraries/programs from the [Installation](https://github.com/denikson/CM3D2.MaidFiddler/wiki/Installation-and-basic-usage#requirements) section.
 
 ### Assembly references
 The solution and project files should be already set up with all the required references -- just put the required assemblies into the `Libs` folder found at the root of the repository.
