@@ -9,7 +9,7 @@ The latest 'official' translations can be found in the [Resources folder](https:
 
 | Language | Language (English name) | Version | Supported Maid Fiddler version| Author(s) |
 | ----------- | -------------------- | ------- | --------- | ---- |
-| [English](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/ENG.txt) | English | 1.26 |BETA 0.8d| Denikson, Algester, CM3D2 Translation Team |
+| [English](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/ENG.txt) | English | 1.26-3 |BETA 0.9-pre3| Denikson, Algester, CM3D2 Translation Team |
 | [日本語](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/JPN.txt) | Japanese | 1.26 |BETA 0.8d| anon (shared by **syamiria** on HongFire), edited by Denikson |
 | [日本語](http://ux.getuploader.com/cm3d2_f/download/62/cm3d2_f_62.zip) | Japanese | 0.8d3 |BETA 0.8d| 暇人 (A man of leisure) |
 
