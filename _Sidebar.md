@@ -1,6 +1,7 @@
 **Basic Guide**
 * [Installation and basic usage](./Installation-and-basic-usage)
 * [Translations](./Translations)
+* [GUI Overview](./GUI-Overview)
 
 **Help**
 * [FAQ](./FAQ)
