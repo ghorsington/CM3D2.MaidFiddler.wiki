@@ -22,6 +22,7 @@
 3. [When I open Maid Fiddler and click on a maid, the GUI closes randomly. Also, when I reopen the GUI, only maid's general information is loading. Did I do something wrong?](#q-when-i-open-maid-fiddler-and-click-on-a-maid-the-gui-closes-randomly-also-when-i-reopen-the-gui-only-maids-general-information-is-loading-did-i-do-something-wrong)
 4. [My game doesn't load after I installed Maid Fiddler. What is happening?](#q-my-game-doesnt-load-after-i-installed-maid-fiddler-what-is-happening)
 5. [Why does the GUI have randomly disappearing scroll bars and other visual artifacts?](#q-why-does-the-gui-have-randomly-disappearing-scroll-bars-and-other-visual-artifacts)
+6. [I installed `<instert DLC name here>` and now Maid Fiddler crashes every time I launch the game. What's the problem?](#q-i-installed-instert-dlc-name-here-and-now-maid-fiddler-crashes-every-time-i-launch-the-game-whats-the-problem)
 
 # Answers
 ## Installation and updating
@@ -79,3 +80,11 @@ Some users have also reported that the key combination does not work for them. Y
 
 #### Q: Why does the GUI have randomly disappearing scroll bars and other visual artifacts?
 **A:** Mono and WinForms don't go well together. Since Unity uses Mono's implementation of CIL, some of libraries initially maid by Microsoft do not function well with it. Moreover, since the plug-in is run within the game, it is forced to use Mono as its runtime. Trust me, had Unity used Microsoft's CIL, the visuals would be much better.
+
+#### Q: I installed `<instert DLC name here>` and now Maid Fiddler crashes every time I launch the game. What's the problem?
+**A:** 
+
+*Short answer*: **UPDATE CM3D2 TO THE LATEST VERSION BEFORE INSTALLING ANY DLC!**
+
+*Long answer:* Maid Fiddler does not crash because of a bug, but rather because of a crash in CM3D2 itself.
+For instance, if you install a yotogi class DLC (e.g. Skill Pack #7) *without* updating your game to the latest version first, the game itself will crash even if you don't have any plug-ins installed.
