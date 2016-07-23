@@ -35,10 +35,8 @@ The file structure of Maid Fiddler for ReiPatcher is the following (folders are 
             |-- +Translations
                 |-- ENG.txt
                 |-- [Other optional translation files]
-            |-- +Images
-                |-- no_thumbnail.png
 
-**Note:** If you are building from source, you can find `ENG.txt` and `no_thumbnail.png` from the [Resources](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources) folder. There might be multiple UI Translations available -- in that case download both `ENG.txt` and the translation of your choice and place them into `Translations` folder.
+**Note:** If you are building from source, you can find `ENG.txt` from the [Resources](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources) folder. There might be multiple UI Translations available -- in that case download both `ENG.txt` and the translation of your choice and place them into `Translations` folder.
 
 The installation process is as follows (assuming the previous file structure)
 
@@ -66,10 +64,8 @@ The file structure of Maid Fiddler for Sybaris is the following (folders are pre
             |-- +Translations
                 |-- ENG.txt
                 |-- [Other optional translation files]
-            |-- +Images
-                |-- no_thumbnail.png
 
-**Note:** If you are building from source, you can find `ENG.txt` and `no_thumbnail.png` from the [Resources](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources) folder. There might be multiple UI Translations available -- in that case download both `ENG.txt` and the translation of your choice and place them into `Translations` folder.
+**Note:** If you are building from source, you can find `ENG.txt` from the [Resources](https://github.com/denikson/CM3D2.MaidFiddler/tree/master/Resources) folder. There might be multiple UI Translations available -- in that case download both `ENG.txt` and the translation of your choice and place them into `Translations` folder.
 
 The installation process is as follows (assuming the mentioned file structure)
 
@@ -81,7 +77,7 @@ The installation process is as follows (assuming the mentioned file structure)
 Assuming the tool has been installed, you can use it in the following manner:
 
 1. Run the game
-2. Press `Keypad Enter+Keypad 0`
+2. Press `A`
 3. ???
 4. Go crazy
 
