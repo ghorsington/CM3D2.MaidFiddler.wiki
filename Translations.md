@@ -11,7 +11,7 @@ The latest 'official' translations can be found in the [Resources folder](https:
 | ----------- | -------------------- | ------- | --------- | ---- |
 | [English](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/ENG.txt) | English | 1.33 |BETA 0.10 | Denikson, Algester, CM3D2 Translation Team |
 | [日本語](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/JPN.txt) | Japanese | 1.26 |BETA 0.8d| anon (shared by **syamiria** on HongFire), edited by Denikson |
-| [日本語](http://ux.getuploader.com/cm3d2_f/download/246/cm3d2_f_246.zip) | Japanese | 0.10 |BETA 0.10| 暇人 (A man of leisure) |
+| [日本語](http://ux.getuploader.com/cm3d2_f/download/257/cm3d2_f_257.zip) | Japanese | 0.10b |BETA 0.10| 暇人 (A man of leisure) |
 | [简体中文](https://raw.githubusercontent.com/denikson/CM3D2.MaidFiddler/master/Resources/Translations/CHS.txt) | Simplified Chinese | 2.2 |BETA 0.9c| kumo31 (edited by CaiMiao) |
 
 
